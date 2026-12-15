@@ -1,0 +1,11 @@
+{
+  "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "licence": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "terms": "https://creativecommons.org/licenses/by/4.0/",
+  "asset": "foot.json",
+  "via": "https://github.com/SovereignWebsite/Site__Health__Skeleton/blob/e55d0e9b/site/assets/models/body.glb.gz",
+  "source_sha256": "d2fd3fcb72c5abd4838dae04f904c2668542b8b0bf27a746ffc78bb04e729940",
+  "changes": "Simplified atlas subset selected by FJ, coordinates rounded to 10 micrometres, normals rebuilt at runtime. Rebuild with tools/build_foot.py and the compressed source.",
+  "rig": "rig.json from review/character-0.1.0 at 54412413b. Atlas pivot fitted from lowest tibia/fibula points. Subtalar offset and axes from rig."
+}
