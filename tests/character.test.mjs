@@ -11,6 +11,7 @@ import {
 } from '../tools/character/ankle.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
+const FIXTURE_GLB_SHA256 = 'd05452de3316b3526d00adad53c6185f1549cce13453f4ccb670cff59f59eaf9';
 const read = (p) => readFileSync(join(root, p));
 
 test('frames: BodyParts3D and OpenSim to the cast frame are proper rotations', () => {
@@ -39,8 +40,8 @@ const centres = {
   FJ3282: [0.07, 0.2, 0.08], FJ3260: [0.1, 0.17, 0.06], FJ3280: [0.07, -0.015, 0.075], FJ3256: [0.075, -0.045, 0.04],
   FJ3244: [0.1, -0.05, 0.16], FJ3241: [0.09, -0.045, 0.16], FJ3253: [0.13, -0.05, 0.13],
 };
-const fixture = () => Object.values(BODIES).flat().map((fj, i) => {
-  const c = centres[fj] || [0.1 + (i % 5) * 0.01, -0.06, 0.19];
+const fixture = (over = {}) => Object.values(BODIES).flat().map((fj, i) => {
+  const c = over[fj] || centres[fj] || [0.1 + (i % 5) * 0.01, -0.06, 0.19];
   const h = fj === 'FJ3282' ? [0.02, 0.2, 0.02] : fj === 'FJ3260' ? [0.01, 0.19, 0.01] : [0.01, 0.01, 0.015];
   return box(fj, `FMA${i}`, `bone ${fj}`, c, h);
 });
@@ -105,4 +106,96 @@ test('rigJson names every bone by FMA and keeps the rest pose at zero', () => {
   const bones = fixture(), r = rigJson(buildRig(bones), bones);
   assert.ok(r.bodies.every((b) => b.bones.every((x) => /^FMA\d+$/.test(x.fma))));
   assert.match(r.rest_pose, /0 at the BodyParts3D rest pose/);
+});
+
+// Review AN-1: the GLB container, checked here as the Khronos validator does (it found no issue on gen 8's run).
+function checkGlb(buf) {
+  assert.equal(buf.readUInt32LE(0), 0x46546c67, 'magic');
+  assert.equal(buf.readUInt32LE(4), 2, 'version');
+  assert.equal(buf.readUInt32LE(8), buf.length, 'total length in the header');
+  const jsonLen = buf.readUInt32LE(12);
+  assert.equal(buf.readUInt32LE(16), 0x4e4f534a, 'JSON chunk type');
+  assert.equal(jsonLen % 4, 0, 'JSON chunk padded to 4');
+  const binAt = 20 + jsonLen, binLen = buf.readUInt32LE(binAt);
+  assert.equal(buf.readUInt32LE(binAt + 4), 0x004e4942, 'BIN chunk type');
+  assert.equal(binLen % 4, 0, 'BIN chunk padded to 4');
+  assert.equal(binAt + 8 + binLen, buf.length, 'chunks fill the file');
+  const g = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+  assert.equal(g.buffers.length, 1); assert.equal(g.buffers[0].uri, undefined);
+  assert.ok(g.buffers[0].byteLength <= binLen && binLen - g.buffers[0].byteLength < 4, 'buffer length matches the BIN chunk');
+  const bin = buf.subarray(binAt + 8, binAt + 8 + binLen);
+  const size = { 5126: 4, 5125: 4, 5123: 2 }, comps = { VEC3: 3, SCALAR: 1 };
+  g.accessors.forEach((a, i) => {
+    const v = g.bufferViews[a.bufferView];
+    assert.equal(v.byteOffset % 4, 0, `bufferView ${a.bufferView} aligned`);
+    assert.ok(v.byteOffset + v.byteLength <= g.buffers[0].byteLength, `bufferView ${a.bufferView} inside the buffer`);
+    assert.equal(v.byteLength, a.count * comps[a.type] * size[a.componentType], `accessor ${i} length`);
+  });
+  for (const m of g.meshes) {
+    const p = m.primitives[0], a = g.accessors[p.attributes.POSITION], v = g.bufferViews[a.bufferView];
+    assert.equal(a.min.length, 3); assert.equal(a.max.length, 3);
+    const f = new Float32Array(bin.buffer.slice(bin.byteOffset + v.byteOffset, bin.byteOffset + v.byteOffset + v.byteLength));
+    for (let k = 0; k < 3; k++) {
+      let lo = Infinity, hi = -Infinity;
+      for (let j = k; j < f.length; j += 3) { lo = Math.min(lo, f[j]); hi = Math.max(hi, f[j]); }
+      assert.equal(a.min[k], lo, `${m.name} min`); assert.equal(a.max[k], hi, `${m.name} max`);
+    }
+    const ia = g.accessors[p.indices], iv = g.bufferViews[ia.bufferView];
+    const C = ia.componentType === 5125 ? Uint32Array : Uint16Array;
+    const idx = new C(bin.buffer.slice(bin.byteOffset + iv.byteOffset, bin.byteOffset + iv.byteOffset + iv.byteLength));
+    assert.ok(Math.max(...idx) < a.count, `${m.name} indices in range`);
+    assert.equal(ia.count % 3, 0, `${m.name} whole triangles`);
+  }
+  return g;
+}
+
+test('AN-1: the GLB container is well formed (lengths, padding, alignment, min and max)', () => {
+  const bones = fixture();
+  checkGlb(writeGlb(bones, buildRig(bones), 'test'));
+  // 11 triangles of 16-bit indices = 66 bytes, so the writer must pad that view to keep the next one aligned.
+  const odd = fixture(); odd[3].f = odd[3].f.slice(0, 11);
+  checkGlb(writeGlb(odd, buildRig(odd), 'test'));
+  // A bone with more than 65,535 vertices takes 32-bit indices.
+  const big = fixture(); const b = big[0];
+  b.v = Array.from({ length: 70000 }, (_, i) => [0.05 + (i % 7) * 1e-4, 0.2 + (i % 11) * 1e-4, 0.08 + (i % 13) * 1e-4]);
+  b.vn = b.v.map(() => [0, 1, 0]); b.f = Array.from({ length: 1000 }, (_, i) => [i, i + 1, 69999 - i]);
+  const g = checkGlb(writeGlb(big, buildRig(big), 'test'));
+  assert.ok(g.accessors.some((a) => a.componentType === 5125));
+});
+
+test('AN-2: the foot yaw sign and the subtalar axis relation to the foot (8.7 degrees medial, 37.2 up)', () => {
+  const deg = (r) => (r * 180) / Math.PI;
+  const relation = (rig) => {
+    const a = rig.subtalarAxis.map((x) => -x); // the anterior-pointing direction of the same axis
+    return { heading: deg(Math.atan2(a[0], a[2])), elevation: deg(Math.atan2(a[1], Math.hypot(a[0], a[2]))) };
+  };
+  const out = buildRig(fixture()); // toes lateral of the heel: yaw positive (towards +x, lateral on the left)
+  assert.ok(out.footYawDeg > 5, String(out.footYawDeg));
+  const inw = buildRig(fixture({ FJ3244: [0.05, -0.05, 0.16] })); // toes medial: yaw negative
+  assert.ok(inw.footYawDeg < -5, String(inw.footYawDeg));
+  for (const r of [out, inw]) {
+    const { heading, elevation } = relation(r);
+    assert.ok(Math.abs(heading - (r.footYawDeg - 8.74)) < 0.05, `heading ${heading} vs yaw ${r.footYawDeg}`);
+    assert.ok(Math.abs(elevation - 37.23) < 0.05, `elevation ${elevation}`);
+  }
+});
+
+test('AN-4: the build is reproducible without the vault (a fixture GLB with a pinned sha256)', () => {
+  const bones = fixture(), a = writeGlb(bones, buildRig(bones), 'fixture'), b = writeGlb(fixture(), buildRig(fixture()), 'fixture');
+  assert.ok(a.equals(b));
+  assert.equal(sha256(a), FIXTURE_GLB_SHA256);
+});
+
+test('AN-5: clear errors for a missing bone or no medial tibia point; a zero normal falls back to +Y', () => {
+  assert.throws(() => buildRig(fixture().filter((x) => x.id !== 'FJ3280')), /bone FJ3280 is missing/);
+  const mirrored = fixture({ FJ3282: [0.2, 0.2, 0.08] });
+  assert.throws(() => buildRig(mirrored), /no tibia point lies medial/);
+  const z = fixture(); z[2].vn = z[2].vn.map(() => [0, 0, 0]);
+  const buf = writeGlb(z, buildRig(z), 'test'), g = readGlbJson(buf);
+  const binAt = 20 + buf.readUInt32LE(12) + 8;
+  const node = g.nodes.find((n) => n.extras && n.extras.fj === z[2].id);
+  const a = g.accessors[g.meshes[node.mesh].primitives[0].attributes.NORMAL], v = g.bufferViews[a.bufferView];
+  const n = new Float32Array(buf.buffer.slice(buf.byteOffset + binAt + v.byteOffset, buf.byteOffset + binAt + v.byteOffset + v.byteLength));
+  assert.ok(n.every(Number.isFinite));
+  assert.deepEqual([...n.slice(0, 3)], [0, 1, 0]);
 });

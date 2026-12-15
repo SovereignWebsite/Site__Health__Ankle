@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export const VERSION = '0.1.0';
 
@@ -76,12 +77,17 @@ export function rotateAbout(p, c, axis, deg) {
 // Landmarks and joints, from the bones in the cast frame (metres).
 export function buildRig(bones) {
   const byId = Object.fromEntries(bones.map((b) => [b.id, b]));
-  const pts = (id) => byId[id].v;
+  const pts = (id) => {
+    if (!byId[id] || !byId[id].v.length) throw new Error(`buildRig: bone ${id} is missing or has no vertices`);
+    return byId[id].v;
+  };
   const lowest = (vs) => vs.reduce((a, b) => (b[1] < a[1] ? b : a));
   const centroid = (vs) => scale(vs.reduce(add, [0, 0, 0]), 1 / vs.length);
   // Medial malleolus tip: the lowest tibia point on the medial side (x less than the talus centroid, left side).
   const talusC = centroid(pts('FJ3280'));
-  const medial = lowest(pts('FJ3282').filter((p) => p[0] < talusC[0]));
+  const medialSide = pts('FJ3282').filter((p) => p[0] < talusC[0]);
+  if (!medialSide.length) throw new Error('buildRig: no tibia point lies medial to the talus centroid (is this a left leg in the cast frame?)');
+  const medial = lowest(medialSide);
   const lateral = lowest(pts('FJ3260'));
   const ankleCentre = scale(add(medial, lateral), 0.5);
   // The foot's heading: heel (most posterior calcaneus point) to the second metatarsal head (its most anterior
@@ -144,7 +150,8 @@ export function writeGlb(bones, rig, generator) {
       b.v.forEach((p, i) => {
         const q = sub(p, o);
         for (let k = 0; k < 3; k++) { pos[i * 3 + k] = q[k]; min[k] = Math.min(min[k], Math.fround(q[k])); max[k] = Math.max(max[k], Math.fround(q[k])); }
-        const n = b.vn[i] ? norm(b.vn[i]) : [0, 1, 0];
+        const raw = b.vn[i], len = raw ? Math.hypot(...raw) : 0;
+        const n = len > 1e-12 ? scale(raw, 1 / len) : [0, 1, 0]; // a missing or zero normal falls back to +Y
         nrm.set(n, i * 3);
       });
       const big = b.v.length > 65535;
@@ -252,7 +259,7 @@ export function build(objDir) {
   return { 'model.glb': glb, 'rig.json': rigBuf, 'LICENCES.json': lic, rig, bones };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [objDir, out] = process.argv.slice(2);
   if (!objDir || !out) { console.error('usage: node tools/character/ankle.mjs <obj folder> <output folder>'); process.exit(2); }
   const r = build(objDir);
