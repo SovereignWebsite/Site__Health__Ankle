@@ -14,6 +14,7 @@ const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
   return statSync(join(root, p)).isDirectory() ? pages(p) : n === 'index.html' ? [p] : [];
 });
 const all = pages('site');
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 
 test('the family files are byte for byte Site__Health 67e7ace', () => {
   assert.equal(sha('site/family/family.json'), 'daf623b050d113962516d4add271ee85baa9eb486aeeb431e8a71adcc073bc72');
@@ -46,8 +47,9 @@ test('the home page lists the family: live sites linked, the others named but no
 test('every page has one strict CSP and no inline style, script or handler', () => {
   for (const p of all) {
     const h = read(p);
+    const csp = [...h.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/g)].map((m) => m[1]);
     assert.equal((h.match(/http-equiv="Content-Security-Policy"/g) || []).length, 1, p);
-    assert.ok(h.includes("default-src 'none'; script-src 'self'; style-src 'self';"), p);
+    assert.deepEqual(csp, [CSP], p); // the whole value, so a weakened directive anywhere fails (gen 8 SH-1, via Shoulder)
     assert.ok(!/<style[\s>]/.test(h) && !/\sstyle="/.test(h) && !/\son[a-z]+="/.test(h), p);
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
   }
