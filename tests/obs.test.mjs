@@ -57,7 +57,9 @@ test('/policy/#counting says what is counted, and no page still claims "no track
   const s = h.slice(h.indexOf('<h2 id="counting">'), h.indexOf('<footer>'));
   for (const w of ['sg.obs.vid', 'sg.obs.off', 'used only to count visits', 'no name, email address, answer or rating', 'Pause', 'Do Not Track', 'dev.send.sgraph.ai', 'after 30 days', 'utm_campaign', 'utm_source'])
     assert.ok(s.includes(w), w);
-  for (const p of pages('site')) assert.ok(!/no tracking/i.test(read(p)), p);
+  // Every published text file, not only the pages (cl-8.programme.dev AN-R1: site/llms.txt).
+  const texts = (dir) => readdirSync(join(root, dir)).flatMap((n) => { const p = join(dir, n); return statSync(join(root, p)).isDirectory() ? texts(p) : /\.(html|txt|md|json)$/.test(n) ? [p] : []; });
+  for (const p of texts('site')) assert.ok(!/no tracking(?! beyond the visit counting)/i.test(read(p)), p);
 });
 
 test('every query key sg-obs.js reads is named on /policy/#counting', () => {
