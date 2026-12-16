@@ -59,3 +59,12 @@ test('/policy/#counting says what is counted, and no page still claims "no track
     assert.ok(s.includes(w), w);
   for (const p of pages('site')) assert.ok(!/no tracking/i.test(read(p)), p);
 });
+
+test('every query key sg-obs.js reads is named on /policy/#counting', () => {
+  // After Site__Health__Shoulder tests/obs.test.mjs (0221e6f), suggested by cl-8.programme.dev.
+  const keys = [...read('site/assets/obs/sg-obs.js').matchAll(/\.get\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(keys.length >= 3, keys.join());
+  const h = read('site/policy/index.html');
+  const s = h.slice(h.indexOf('<h2 id="counting">'), h.indexOf('<footer>'));
+  for (const k of new Set(keys)) assert.ok(s.includes(`<code>${k === 'via' ? '?via=' : k}</code>`), k);
+});
