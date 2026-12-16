@@ -75,7 +75,7 @@ test('the family bar is styled only by /family/, and the site design sheets leav
     for (const sel of rules) {
       assert.doesNotMatch(sel, /\.health-sites/, `${f}: ${sel.trim()}`);
       // The credit menu's own seed rules sit in each page sheet; the site's design sheets under site/assets/ leave it alone.
-      if (f.startsWith(join('site', 'assets'))) assert.ok(!/\.family-credit/.test(sel) || /\.family-credit\)? *header\b/.test(sel), `${f}: ${sel.trim()} styles the credit menu`);
+      if (f.startsWith(join('site', 'assets'))) assert.ok(!/\.family-credit/.test(sel) || /\.family-credit\)? *header\b/.test(sel) || /:is\(header\.guide-head,main,\.family-credit\) :focus-visible$/.test(sel.trim()), `${f}: ${sel.trim()} styles the credit menu`);
     }
   }
 });
@@ -85,4 +85,12 @@ test('the site mark is the file its licence record names', () => {
   assert.equal(rec.asset, 'brand.svg');
   assert.equal(rec.licence, 'CC BY 4.0');
   assert.equal(sha('site/assets/brand.svg'), rec.sha256);
+});
+
+test('the site focus ring is scoped to the header, the page and the credit menu, never the family bar', () => {
+  // cl-8.programme.dev FR-1 on design-2a (a rust ring on the teal bar is about 1.6:1); as Elbow's ed787ad.
+  const css = read('site/assets/guide.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const sels = [...css.matchAll(/([^{}]*)\{[^{}]*outline[^{}]*\}/g)].map((m) => m[1]).filter((x) => x.includes(':focus-visible'));
+  assert.ok(sels.length >= 1);
+  for (const sel of sels) for (const one of sel.split(/,(?![^(]*\))/)) assert.match(one.trim(), /:is\(header\.guide-head,main,\.family-credit\) :focus-visible$/, one);
 });
