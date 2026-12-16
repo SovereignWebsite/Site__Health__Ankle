@@ -1,4 +1,5 @@
 import * as T from './vendor/three/0.180.0/three.module.min.js'
+import { pivots, groupOf, axesOf } from './ankle-rig.mjs'
 const $=id=>document.getElementById(id)
 async function start(){
  const [foot,rig]=await Promise.all(['foot','rig'].map(async name=>{
@@ -15,15 +16,9 @@ async function start(){
  }
  const ankle=new T.Group(),heel=new T.Group()
  scene.add(ankle);ankle.add(heel)
- // Atlas meshes have a different origin. Refit the malleoli and approximate the subtalar pivot.
- function lowest(key){
-   const v=foot[key].xyz
-   let j=0
-   for(let i=3;i<v.length;i+=3)if(v[i+1]<v[j+1])j=i
-   return new T.Vector3().fromArray(v,j).multiplyScalar(.00001)
- }
- const origin=lowest('FJ3260').lerp(lowest('FJ3282'),.5)
- const sub=origin.clone().add(new T.Vector3(...rig.joints[1].centre).sub(new T.Vector3(...rig.joints[0].centre)))
+ // Atlas meshes have a different origin: the pivots are refitted in ankle-rig.mjs (tested there).
+ const piv=pivots(foot,rig)
+ const origin=new T.Vector3(...piv.ankle), sub=new T.Vector3(...piv.subtalar)
  ankle.position.copy(origin)
  heel.position.subVectors(sub,origin)
  const bones=[]
@@ -33,12 +28,12 @@ async function start(){
    geo.setIndex(bone.index);geo.computeVertexNormals()
    const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:key==='FJ3280'?0x2ca3af:0xecd6ac,roughness:.61,side:T.DoubleSide}))
    mesh.name=bone.name
-   const group=bone.body==='tibia_l'?scene:bone.body==='talus_l'?ankle:heel
+   const group={shin:scene,ankle,heel}[groupOf(bone.body)]
    if(group!==scene)mesh.position.copy(group===ankle?origin:sub).negate()
    group.add(mesh);bones.push(mesh)
  }
  const inputs=[$('bend'),$('roll')]
- const axes=rig.joints.slice(0,2).map(j=>new T.Vector3(...j.coordinates[0].axis).normalize())
+ const axes=axesOf(rig).map(a=>new T.Vector3(...a))
  let yaw=1.25, pitch=.15
  function draw(){
    const w=canvas.clientWidth,h=canvas.clientHeight

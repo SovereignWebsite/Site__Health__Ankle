@@ -2,6 +2,8 @@
 import gzip,json,struct,sys,pathlib,hashlib
 root=pathlib.Path(__file__).resolve().parents[1]/'site/assets/models'
 f=pathlib.Path(sys.argv[1]).read_bytes()
+want=json.loads((root/'LICENCES.json').read_text())['source_sha256']
+assert hashlib.sha256(f).hexdigest()==want,'input is not the body.glb.gz recorded in LICENCES.json (source_sha256)'
 b=gzip.decompress(f)
 L=struct.unpack_from('<I',b,12)[0]
 doc=json.loads(b[20:20+L])
