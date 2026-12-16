@@ -16,10 +16,10 @@ const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
 const all = pages('site');
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 
-test('the family files are byte for byte Site__Health 3b60e77', () => {
+test('the family files are byte for byte Site__Health ec035ce', () => {
   assert.equal(sha('site/family/family.json'), '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4');
   assert.equal(sha('site/family/health-family.mjs'), '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea');
-  assert.equal(sha('site/family/health-family.css'), '2c1a522b5bfee19ffb13552f97febbfbf0a54a30eb02091eaaa618b39014bbf9');
+  assert.equal(sha('site/family/health-family.css'), '7317dc5a99d1aa01f6bd3499707d437e5c56b65006d1e51251e149a9bbadfebc');
   assert.equal(sha('site/family/fonts/DMSans_400Regular.woff'), '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427');
   assert.equal(sha('site/family/fonts/DMSans_700Bold.woff'), '0d9f38fa8d524dacae577263afa3df290c80deef2ae0b0c211800013881c4a79');
   assert.equal(sha('site/family/fonts/OFL.txt'), '9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1');
