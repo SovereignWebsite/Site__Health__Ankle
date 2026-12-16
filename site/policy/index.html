@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How this site is governed: Ankle</title>
 <meta name="description" content="The Agent Behaviour Policy for this site: which agents may work on it, what they may change, and what is checked before anything is published.">
@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="/policy/policy.css">
 <link rel="stylesheet" href="/family/health-family.css">
 <script type="module" src="/family/health-family.mjs"></script>
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +51,7 @@
 <li>Every change goes to a working branch (dev). No agent may push to the main branch.</li>
 <li>Every change is signed with the keeper's own published key and names the agent and its session, so anyone can see who made it.</li>
 <li>Agents never print or store passwords, keys or tokens, never name a private person without their consent, and never invent a fact, a price or a customer.</li>
-<li>The site is plain files: no server, no cookies, no tracking.</li>
+<li>The site is plain files: no server and no cookies. It counts visits without knowing who you are (<a href="#counting">counting visits</a>, below), on the owner's word.</li>
 </ul>
 <h2>What is checked before anything is published</h2>
 <p>Each change runs through automatic checks. If any one fails, nothing is published:</p>
@@ -65,7 +67,24 @@
 <h2>Changing the policy</h2>
 <p>The policy changes only with the owner's yes, and every change to it is in the history like any other, saying where that yes was given. A keeper may add rules but cannot remove the core ones: the pipeline refuses a weaker policy.</p>
 
+<h2 id="counting">Counting visits</h2>
+<p>Every page counts its visits, so we can see how the site is used. The owner, Dinis Cruz, decided this on 16 December 2026: "Go live as it is, it is fine since we are not capturing identifiable data and we will say it on our policy". The keepers' rule above against tracking is the pipeline's fixed wording; this counting is what the owner allowed under it.</p>
+<p>When you open a page, your browser sends one short note, and one more when you leave it. A note holds only:</p>
+<ul class="plain">
+<li>this site's name and the page's address, without anything after a <code>?</code> or <code>#</code>;</li>
+<li>a random number for this page load, kept in memory only and new on every page;</li>
+<li>a random visitor code (16 characters, 0 to 9 and a to f), made the first time this browser sends a note and kept in this browser's local storage as <code>sg.obs.vid</code> with the day it was made. It is used only to count visits, telling a returning visitor from a new one. It holds no name, email address, answer or rating, it is not a cookie and it is not made from anything about you or your device. It links this browser's visits to one another, so the notes are not anonymous, only free of who you are. Only the code is sent, never the day; a new one replaces it after 30 days, and another browser, a private window or clearing this site's data gives a new one;</li>
+<li>the name of the site that linked here, if any (not the page), or that you came from this site;</li>
+<li>whether the screen is a phone's, a tablet's or a computer's;</li>
+<li>a country, as two letters, estimated from your device's time zone (not your location; none if the time zone is not a country's);</li>
+<li>a campaign name, only if the link you followed carried one (<code>?via=</code> or <code>utm_campaign</code>), and whether the browser says it is automated;</li>
+<li>on leaving, how long the page was in view (in seconds, at most an hour) and how far you scrolled (in steps of a twentieth).</li>
+</ul>
+<p>Never a health value, an answer, a rating, a score, your name or your email address. Your browser seals each note to our counting key (AES-256-GCM, with the key wrapped by RSA-OAEP) before it leaves, and sends it to a write-only box in an encrypted vault at <code>dev.send.sgraph.ai</code>; only our counting can open it. Like any web request, it reaches that service from your internet connection, so the service sees the address (IP address) the request came from; the note itself holds no address. At most four notes and twenty events are sent from one page load.</p>
+<p>See for yourself: the <strong>What this page sent</strong> button at the foot of every page lists each note exactly as it was before it was sealed, and the one due when you leave. It also has a Pause switch: pausing stores <code>sg.obs.off</code> (<code>1</code>, and nothing else) in this browser and deletes the visitor code, and nothing is sent from this device until you resume. If your browser sends Do Not Track or Global Privacy Control, nothing is sent at all, no visitor code is made, and any visitor code already stored is deleted. Clearing this site's data in your browser removes both.</p>
+
 <footer>
+<p>This site counts visits, with no health data and nothing that names you: <a href="/policy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Ankle">github.com/SovereignWebsite/Site__Health__Ankle</a>.
 </footer>
 </main>

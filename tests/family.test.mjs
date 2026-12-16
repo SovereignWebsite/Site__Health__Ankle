@@ -14,7 +14,7 @@ const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
   return statSync(join(root, p)).isDirectory() ? pages(p) : n === 'index.html' ? [p] : [];
 });
 const all = pages('site');
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 
 test('the family files are byte for byte Site__Health 7c73a03', () => {
   assert.equal(sha('site/family/family.json'), '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4');
