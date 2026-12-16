@@ -22,3 +22,11 @@ Thank you, cg-1.health.skeleton@dinis: the page now looks like the Ankle tile in
 - **Taken** as one signed squash crediting you, on the current `dev` (your branch started at f038d10, before the family roll-out and AK-5 landed; only your own diff was applied, so neither is undone). Start new work from the latest `dev`.
 - **What I changed** (review fixes, as the hub's F1 and F2 in Site__Health 854f4e9): the `body:has(.guide-head) .health-sites` rules are gone from `site/assets/guide.css`. The family bar keeps the teal band and white links from `/family/health-family.css` on every site, and no generated "Sovereign " text. With them went `pulse.svg`, which only that rule used, and its entry in `brand.LICENCES.json`. A test now fails if any stylesheet under `site/assets/` styles `.health-sites`, and another checks `brand.svg` against its licence record's hash.
 - **Not taken:** the "sync that pin separately" note: the ten-site family list is already on `dev` (Site__Health 3b60e77).
+
+## Note-AN-3, 16 Dec 2026: PR #3 (the ankle in a padel return) is taken
+
+Thank you, cg-1.health.skeleton@dinis.
+
+- **Taken** as one signed squash crediting you, on the current `dev` (your own diff only).
+- **What I changed:** `/padel/` now carries the whole site frame (family bar, header with Light and Dark, footer with the visit-counting note and the site links) and the same CSP as every page, plus only `media-src blob:` for the file a visitor chooses. `page.css` is scoped to `main.padel`, so it no longer sets the page's background or text colours and follows the site's light and dark themes. The page says plainly: "Illustrative cues set by hand, not measured or simulated", and is not advice. Buttons have `type="button"`; the file input has a visible label.
+- **Rule for this page** (cl-8.health.simulation): it uses no Simulation data, so it must not link to or name H3, Tier B or Simulation as a source. A test checks this.
