@@ -57,3 +57,19 @@ test('every page has one strict CSP and no inline style, script or handler', () 
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
   }
 });
+
+test('the family bar is styled only by /family/health-family.css, never by a site stylesheet', () => {
+  // As on the hub (Site__Health 854f4e9 F1 and F2, b52b7df HB-R1): no local restyling of the teal bar, no generated text.
+  const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '');
+  const sheets = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? sheets(join(dir, e.name)) : e.name.endsWith('.css') ? [join(dir, e.name)] : []);
+  const files = sheets('site/assets');
+  assert.ok(files.includes(join('site', 'assets', 'guide.css')), files.join());
+  for (const f of files) assert.doesNotMatch(strip(read(f)), /\.health-sites/, f);
+});
+
+test('the site mark is the file its licence record names', () => {
+  const rec = JSON.parse(read('site/assets/brand.LICENCES.json'));
+  assert.equal(rec.asset, 'brand.svg');
+  assert.equal(rec.licence, 'CC BY 4.0');
+  assert.equal(sha('site/assets/brand.svg'), rec.sha256);
+});

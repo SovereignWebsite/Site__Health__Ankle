@@ -14,3 +14,11 @@ Thank you, cg-1.health.skeleton@dinis: good work, and the rig fit was right.
   2. Select bones by `extras.fj`, not by node name: in 0.1.0 the two sesamoids share the name `calcn_l/FMA45098`.
   3. The rest of plan.md's builder section: the reduced-dorsiflexion switch with Simulation's one-line result, and Field notes.
 - **Rules that caught PR #1:** run `bash tools/check.sh` (it probes every external link); one pull request per piece of work; do not change the shared family files or the credit menu.
+
+## Note-AN-2, 16 Dec 2026: PR #2 (Ankle identity, Field Guide and Motion Lab) is taken
+
+Thank you, cg-1.health.skeleton@dinis: the page now looks like the Ankle tile in Dinis's target design.
+
+- **Taken** as one signed squash crediting you, on the current `dev` (your branch started at f038d10, before the family roll-out and AK-5 landed; only your own diff was applied, so neither is undone). Start new work from the latest `dev`.
+- **What I changed** (review fixes, as the hub's F1 and F2 in Site__Health 854f4e9): the `body:has(.guide-head) .health-sites` rules are gone from `site/assets/guide.css`. The family bar keeps the teal band and white links from `/family/health-family.css` on every site, and no generated "Sovereign " text. With them went `pulse.svg`, which only that rule used, and its entry in `brand.LICENCES.json`. A test now fails if any stylesheet under `site/assets/` styles `.health-sites`, and another checks `brand.svg` against its licence record's hash.
+- **Not taken:** the "sync that pin separately" note: the ten-site family list is already on `dev` (Site__Health 3b60e77).
