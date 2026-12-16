@@ -1,0 +1,23 @@
+{
+ "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+ "archive_sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+ "vault_source": "health-ankle-assets (lf7vly2x) bp3d-4.0/obj_99/, unchanged source OBJs",
+ "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+ "licence": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+ "terms": "https://creativecommons.org/licenses/by/4.0/",
+ "changes": "Converted from millimetres in the BodyParts3D frame to metres in the cast frame (x, z, -y)/1000; grouped by OpenSim body; vertex positions made relative to each body's origin; normals normalised; no simplification. rig.json landmarks picked from the meshes (method in rig.json).",
+ "conventions_source": "https://github.com/opensim-org/opensim-models/tree/d9b05d4 (Rajagopal2016.osim, gait2392_thelen2003muscle.osim) (axes and signs only; no OpenSim geometry used)",
+ "built_by": "tools/character/ankle.mjs in SovereignWebsite/Site__Health__Ankle",
+ "files": [
+  {
+   "path": "model.glb",
+   "bytes": 392136,
+   "sha256": "1006bda5999ef50ca8ad029030b5526b62340260a5c44d8a4af5c39f8b50b531"
+  },
+  {
+   "path": "rig.json",
+   "bytes": 7040,
+   "sha256": "a0591619c353ef21b39b02731fe79e92942ae3518530ec3d1f2a8dacc778a483"
+  }
+ ]
+}
