@@ -1,5 +1,5 @@
 import * as T from './vendor/three/0.180.0/three.module.min.js'
-import { pivots, groupOf, axesOf } from './ankle-rig.mjs'
+import { pivots, axesOf, buildJoints, applyPose } from './ankle-rig.mjs'
 const $=id=>document.getElementById(id)
 async function start(){
  const [foot,rig]=await Promise.all(['foot','rig'].map(async name=>{
@@ -14,13 +14,10 @@ async function start(){
  for(const [x,y,z,c,p] of [[1,2,1,0xffedce,2],[-1,0,-1,0x9ceaff,2]]){
   const light=new T.DirectionalLight(c,p);light.position.set(x,y,z);scene.add(light)
  }
- const ankle=new T.Group(),heel=new T.Group()
- scene.add(ankle);ankle.add(heel)
- // Atlas meshes have a different origin: the pivots are refitted in ankle-rig.mjs (tested there).
+ // Atlas meshes have a different origin: the pivots, groups and pose are in ankle-rig.mjs (tested there).
  const piv=pivots(foot,rig)
- const origin=new T.Vector3(...piv.ankle), sub=new T.Vector3(...piv.subtalar)
- ankle.position.copy(origin)
- heel.position.subVectors(sub,origin)
+ const origin=new T.Vector3(...piv.ankle)
+ const joints=buildJoints(T,scene,piv)
  const bones=[]
  for(const [key,bone] of Object.entries(foot)){
    const geo=new T.BufferGeometry()
@@ -28,12 +25,10 @@ async function start(){
    geo.setIndex(bone.index);geo.computeVertexNormals()
    const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:key==='FJ3280'?0x2ca3af:0xecd6ac,roughness:.61,side:T.DoubleSide}))
    mesh.name=bone.name
-   const group={shin:scene,ankle,heel}[groupOf(bone.body)]
-   if(group!==scene)mesh.position.copy(group===ankle?origin:sub).negate()
-   group.add(mesh);bones.push(mesh)
+   joints.attach(mesh,bone.body);bones.push(mesh)
  }
  const inputs=[$('bend'),$('roll')]
- const axes=axesOf(rig).map(a=>new T.Vector3(...a))
+ const axes=axesOf(rig)
  let yaw=1.25, pitch=.15
  function draw(){
    const w=canvas.clientWidth,h=canvas.clientHeight
@@ -43,10 +38,8 @@ async function start(){
    camera.updateProjectionMatrix()
    camera.position.setFromSphericalCoords(1,Math.PI/2-pitch,yaw).add(origin)
    camera.lookAt(origin)
-   for(const [i,input] of inputs.entries()){
-    ;[ankle,heel][i].quaternion.setFromAxisAngle(axes[i],T.MathUtils.degToRad(input.valueAsNumber))
-    $(input.id+'-out').value=input.value+'°'
-   }
+   applyPose(T,joints,axes,inputs[0].valueAsNumber,inputs[1].valueAsNumber)
+   for(const input of inputs)$(input.id+'-out').value=input.value+'°'
    renderer.render(scene,camera)
  }
  new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw()}).observe(canvas)
