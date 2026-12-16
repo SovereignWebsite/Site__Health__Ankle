@@ -55,7 +55,7 @@ test('every page loads the config, then the client, and names the counting in it
 test('/policy/#counting says what is counted, and no page still claims "no tracking"', () => {
   const h = read('site/policy/index.html');
   const s = h.slice(h.indexOf('<h2 id="counting">'), h.indexOf('<footer>'));
-  for (const w of ['sg.obs.vid', 'sg.obs.off', 'used only to count visits', 'no name, email address, answer or rating', 'Pause', 'Do Not Track', 'dev.send.sgraph.ai', 'after 30 days'])
+  for (const w of ['sg.obs.vid', 'sg.obs.off', 'used only to count visits', 'no name, email address, answer or rating', 'Pause', 'Do Not Track', 'dev.send.sgraph.ai', 'after 30 days', 'utm_campaign', 'utm_source'])
     assert.ok(s.includes(w), w);
   for (const p of pages('site')) assert.ok(!/no tracking/i.test(read(p)), p);
 });
