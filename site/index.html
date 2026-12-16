@@ -69,7 +69,7 @@
 <input type="range" id="bend" min="-50" max="20" value="0" disabled>
 <label for="roll">Eversion to inversion</label><output for="roll" id="roll-out">0°</output>
 <input type="range" id="roll" min="-15" max="35" value="0" disabled>
-<p class="fine">Illustrative limits from <a href="#notes">the rig’s reference table</a>. Zero is the scan pose. This is not a personal range of motion.</p></div>
+<p class="fine">Illustrative limits from <a href="#model">the rig’s reference table</a>. Zero is the scan pose. This is not a personal range of motion.</p></div>
 <figure><div class="orbit"><canvas id="stage" width="500" height="500" role="img" aria-label="The left talus between the lower leg and heel, with foot bones attached"></canvas></div>
 <div class="tools"><button type="button" disabled data-angle="0">Front</button><button type="button" disabled data-angle="1.57">Side</button><button type="button" disabled data-angle="3.14">Back</button><button type="button" id="reset" disabled data-angle="1.25">Reset</button></div>
 <figcaption id="picked" aria-live="polite">Loading the ankle…</figcaption></figure></div>
@@ -78,7 +78,7 @@
 <p>Bend the foot and watch the blue talus. Reset the view, then tilt the sole. The second control moves the bones below the talus.</p>
 <p>Compare the two movements from the side. Then <a href="https://simulation.health.sovereignweb.site/runs/h1-tier-a/">change the ankle limit in a squat</a>.</p>
 </section>
-<h2>About this model</h2>
+<h2 id="model">About this model</h2>
 <p>The shin stays still. The first slider rotates the talus and foot together. The second tilts the foot beneath the talus. This simplified model holds the toes rigid and does not calculate contact, load or pain.</p>
 <p>The <a href="/assets/models/rig.json">Ankle rig</a> cites Alazzawi and colleagues, <a href="https://doi.org/10.5312/wjo.v8.i1.21">Table 5</a>, for the slider bounds. These values come via the rig. The atlas has a different origin, so the ankle pivot is estimated from the low points of the shin bones and the second pivot uses the rig’s relative offset.</p>
 <p><a href="https://simulation.health.sovereignweb.site/runs/h1-tier-a/">Change ankle motion in a squat</a> · <a href="https://skeleton.health.sovereignweb.site/">See the whole skeleton</a> · <a href="https://platform.health.sovereignweb.site/">Build your own</a></p>

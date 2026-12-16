@@ -63,13 +63,21 @@ test('every page has one strict CSP and no inline style, script or handler', () 
   }
 });
 
-test('the family bar is styled only by /family/health-family.css, never by a site stylesheet', () => {
-  // As on the hub (Site__Health 854f4e9 F1 and F2, b52b7df HB-R1): no local restyling of the teal bar, no generated text.
+test('the family bar is styled only by /family/, and the site design sheets leave the credit menu alone', () => {
+  // As on the hub (Site__Health 854f4e9 F1 and F2, b52b7df HB-R1): no local restyling of the teal bar or the credit menu,
+  // no generated text. Every stylesheet under site/ except /family/ (cl-8.programme.dev AD-R2, AD-R3).
   const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '');
-  const sheets = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? sheets(join(dir, e.name)) : e.name.endsWith('.css') ? [join(dir, e.name)] : []);
-  const files = sheets('site/assets');
-  assert.ok(files.includes(join('site', 'assets', 'guide.css')), files.join());
-  for (const f of files) assert.doesNotMatch(strip(read(f)), /\.health-sites/, f);
+  const sheets = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'family' && dir === 'site' ? [] : sheets(join(dir, e.name))) : e.name.endsWith('.css') ? [join(dir, e.name)] : []);
+  const files = sheets('site');
+  for (const f of ['site/page.css', 'site/assets/guide.css', 'site/assets/surface.css']) assert.ok(files.includes(f), f);
+  for (const f of files) {
+    const rules = [...strip(read(f)).matchAll(/([^{}]*)\{[^{}]*\}/g)].map((m) => m[1]);
+    for (const sel of rules) {
+      assert.doesNotMatch(sel, /\.health-sites/, `${f}: ${sel.trim()}`);
+      // The credit menu's own seed rules sit in each page sheet; the site's design sheets under site/assets/ leave it alone.
+      if (f.startsWith(join('site', 'assets'))) assert.ok(!/\.family-credit/.test(sel) || /\.family-credit\)? *header\b/.test(sel), `${f}: ${sel.trim()} styles the credit menu`);
+    }
+  }
 });
 
 test('the site mark is the file its licence record names', () => {

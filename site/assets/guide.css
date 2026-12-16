@@ -46,9 +46,7 @@ body:has(.guide-head) .study figure{min-width:0}
 body:has(.guide-head) .study .tools{gap:.55rem}
 body:has(.guide-head) main a:not(.go,.google-login,.primary){color:var(--action)}
 body:has(.guide-head) main .study .fine a{color:var(--action)}
-body:has(.guide-head) .family-credit{z-index:4}
 @media(min-width:1100px){body:has(.family-credit) header.guide-head{padding-right:8rem}}
-@media(max-width:1099px){body:has(.guide-head) .family-credit{position:relative;inset:auto;margin:.25rem 1.25rem 0 auto;width:max-content}body:has(.guide-head) .family-credit ul{z-index:6}}
 @media(max-width:850px){
   body:has(.guide-head) main#main>.study,body:has(.guide-head) main#main>.guide-notes{grid-template-columns:minmax(0,1fr);gap:1.15rem;padding:1.5rem 0}
   body:has(.guide-head) .study .words h1{font-size:clamp(2.6rem,10vw,4.25rem)}
@@ -60,3 +58,5 @@ body:has(.guide-head) .family-credit{z-index:4}
   body:has(.guide-head) .study .words .fine{overflow-wrap:anywhere}
 }
 @media(max-width:550px){body header.guide-head .clinic{order:4}body header.guide-head nav:is(.own,[aria-label]){flex:1 1 62%}body header.guide-head nav a{font-size:.82rem}body header.guide-head .switcher button{padding-inline:.55rem}}
+/* Room for the family credit menu above the header on narrow screens (AD-R2: the menu itself is left as the family file draws it). */
+@media(max-width:1099px){body:has(.family-credit) header.guide-head{padding-top:2.9rem}}
