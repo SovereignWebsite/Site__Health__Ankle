@@ -36,14 +36,19 @@ test('every page carries one family bar, and nothing links My Knee Score', () =>
   }
 });
 
-test('the home page lists the family: live sites linked, the others named but not linked', () => {
-  const h = read('site/index.html');
-  const start = h.indexOf('<h2>Health family</h2>');
-  assert.ok(start > 0);
-  const sec = h.slice(start, h.indexOf('</ul>', start));
-  for (const s of JSON.parse(read('site/family/family.json')).sites) {
-    assert.ok(sec.includes(s.name), s.id);
-    assert.equal(sec.includes(`href="${s.url}"`), s.live === true, s.id);
+test('every page with a Health family section lists the family: live sites linked, the others named but not linked', () => {
+  // AK-R1 (cl-8.programme.dev, family-3b60e77): run over every such page, not only the home page.
+  const withList = all.filter((p) => read(p).includes('<h2>Health family</h2>'));
+  assert.ok(withList.includes(join('site', 'index.html')) && withList.includes(join('site', 'viewer', 'index.html')), withList.join());
+  const sites = JSON.parse(read('site/family/family.json')).sites;
+  for (const p of withList) {
+    const h = read(p);
+    const start = h.indexOf('<h2>Health family</h2>');
+    const sec = h.slice(start, h.indexOf('</ul>', start));
+    for (const s of sites) {
+      assert.ok(sec.includes(s.name), `${p} ${s.id}`);
+      assert.equal(sec.includes(`href="${s.url}"`), s.live === true, `${p} ${s.id}`);
+    }
   }
 });
 
