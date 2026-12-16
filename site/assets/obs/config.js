@@ -1,7 +1,7 @@
 // sg-obs config for ankle.health.sovereignweb.site, from SovereignWebsite/Site__Template__Observability ed9dd52
 // sites/ankle.health.sovereignweb.site/site.json (cl-1.observability@dinis, 16 Dec 2026), with enabled true and its about
 // key dropped. The lane tokens and the key are public on purpose: a token can only append to its lane, the key can only
-// encrypt. Loaded before assets/obs/sg-obs.js (v1.4.0, byte for byte). visitor true and visitor_days 30: a random visitor
+// encrypt. Loaded before assets/obs/sg-obs.js (v1.4.1, byte for byte). visitor true and visitor_days 30: a random visitor
 // id that links this browser's visits (pseudonymous, not anonymous), replaced after 30 days, deleted under DNT/GPC and by
 // Pause. Visit counting for every health site: Dinis, 16 Dec 2026 (relayed by cl-1.health.conductor); live on this site on
 // his word, ~03:12:57Z 16 Dec 2026, in cl-8.health.conductor's session: "Go live as it is, it is fine since we are not

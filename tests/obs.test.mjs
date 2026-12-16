@@ -1,4 +1,4 @@
-// Visit counting (sg-obs v1.4.0 from SovereignWebsite/Site__Template__Observability, byte for byte, as on Site__Health),
+// Visit counting (sg-obs v1.4.1 from SovereignWebsite/Site__Template__Observability f393b7a, byte for byte),
 // live on Dinis's word, ~03:12:57Z 16 Dec 2026: "Go live as it is, it is fine since we are not capturing identifiable data
 // and we will say it on our policy". Every page loads the config then the client, names the counting in its footer, and
 // /policy/#counting says what a note holds.
@@ -18,8 +18,8 @@ const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
 });
 const config = () => { const ctx = { window: {} }; vm.runInNewContext(read('site/assets/obs/config.js'), ctx); return JSON.parse(JSON.stringify(ctx.window.SG_OBS_CONFIG)); };
 
-test('sg-obs.js is v1.4.0 byte for byte', () => {
-  assert.equal(sha('site/assets/obs/sg-obs.js'), 'b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b');
+test('sg-obs.js is v1.4.1 byte for byte', () => {
+  assert.equal(sha('site/assets/obs/sg-obs.js'), '00243a8e32c03a6f9e3c2264c35f39f547a69ee61a736a99fd7fe4a01d454223');
 });
 
 test('the config counts only this site, sends only to dev.send.sgraph.ai, and keeps the stated limits', () => {
