@@ -1,0 +1,328 @@
+{
+ "schema": "rig/0.1",
+ "character": "ankle",
+ "version": "0.1.0",
+ "side": "left",
+ "frame": {
+  "units": "m",
+  "up": "+y",
+  "anterior": "+z",
+  "left": "+x",
+  "angles": "degrees",
+  "note": "cast frame, Site__Health__Skeleton docs/cast.md"
+ },
+ "rest_pose": "Every coordinate is 0 at the BodyParts3D rest pose. How that pose relates to clinical neutral (foot at 90 degrees to the shank) is not measured yet.",
+ "bodies": [
+  {
+   "id": "tibia_l",
+   "parent": null,
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "bones": [
+    {
+     "fj": "FJ3282",
+     "fma": "FMA24478",
+     "name": "Left tibia"
+    },
+    {
+     "fj": "FJ3260",
+     "fma": "FMA24481",
+     "name": "Left fibula"
+    }
+   ]
+  },
+  {
+   "id": "talus_l",
+   "parent": "tibia_l",
+   "origin": [
+    0.076389,
+    -0.015643,
+    0.070935
+   ],
+   "bones": [
+    {
+     "fj": "FJ3280",
+     "fma": "FMA24483",
+     "name": "Left talus"
+    }
+   ]
+  },
+  {
+   "id": "calcn_l",
+   "parent": "talus_l",
+   "origin": [
+    0.069358,
+    -0.057593,
+    0.022029
+   ],
+   "bones": [
+    {
+     "fj": "FJ3256",
+     "fma": "FMA24498",
+     "name": "Left calcaneus"
+    },
+    {
+     "fj": "FJ3307",
+     "fma": "FMA24501",
+     "name": "Navicular bone of left foot"
+    },
+    {
+     "fj": "FJ3258",
+     "fma": "FMA24529",
+     "name": "Left cuboid bone"
+    },
+    {
+     "fj": "FJ3271",
+     "fma": "FMA24522",
+     "name": "Left medial cuneiform bone"
+    },
+    {
+     "fj": "FJ3264",
+     "fma": "FMA24524",
+     "name": "Left intermediate cuneiform bone"
+    },
+    {
+     "fj": "FJ3267",
+     "fma": "FMA24526",
+     "name": "Left lateral cuneiform bone"
+    },
+    {
+     "fj": "FJ3241",
+     "fma": "FMA24508",
+     "name": "Left first metatarsal bone"
+    },
+    {
+     "fj": "FJ3244",
+     "fma": "FMA24510",
+     "name": "Left second metatarsal bone"
+    },
+    {
+     "fj": "FJ3247",
+     "fma": "FMA24512",
+     "name": "Left third metatarsal bone"
+    },
+    {
+     "fj": "FJ3250",
+     "fma": "FMA24514",
+     "name": "Left fourth metatarsal bone"
+    },
+    {
+     "fj": "FJ3253",
+     "fma": "FMA24516",
+     "name": "Left fifth metatarsal bone"
+    },
+    {
+     "fj": "FJ3266",
+     "fma": "FMA45098",
+     "name": "Sesamoid bone of left foot"
+    },
+    {
+     "fj": "FJ3270",
+     "fma": "FMA45098",
+     "name": "Sesamoid bone of left foot"
+    }
+   ]
+  },
+  {
+   "id": "toes_l",
+   "parent": "calcn_l",
+   "origin": [
+    0.117858,
+    -0.058804,
+    0.173664
+   ],
+   "bones": [
+    {
+     "fj": "FJ3329",
+     "fma": "FMA43254",
+     "name": "Proximal phalanx of left big toe"
+    },
+    {
+     "fj": "FJ3328",
+     "fma": "FMA32635",
+     "name": "Proximal phalanx of left second toe"
+    },
+    {
+     "fj": "FJ3311",
+     "fma": "FMA32637",
+     "name": "Proximal phalanx of left third toe"
+    },
+    {
+     "fj": "FJ3312",
+     "fma": "FMA32639",
+     "name": "Proximal phalanx of left fourth toe"
+    },
+    {
+     "fj": "FJ3315",
+     "fma": "FMA32641",
+     "name": "Proximal phalanx of left little toe"
+    },
+    {
+     "fj": "FJ3293",
+     "fma": "FMA32643",
+     "name": "Middle phalanx of left second toe"
+    },
+    {
+     "fj": "FJ3294",
+     "fma": "FMA32645",
+     "name": "Middle phalanx of left third toe"
+    },
+    {
+     "fj": "FJ3295",
+     "fma": "FMA32647",
+     "name": "Middle phalanx of left fourth toe"
+    },
+    {
+     "fj": "FJ3298",
+     "fma": "FMA230988",
+     "name": "Middle phalanx of left little toe"
+    },
+    {
+     "fj": "FJ3182",
+     "fma": "FMA32651",
+     "name": "Distal phalanx of left big toe"
+    },
+    {
+     "fj": "FJ3179",
+     "fma": "FMA32653",
+     "name": "Distal phalanx of left second toe"
+    },
+    {
+     "fj": "FJ3180",
+     "fma": "FMA32655",
+     "name": "Distal phalanx of left third toe"
+    },
+    {
+     "fj": "FJ3181",
+     "fma": "FMA32657",
+     "name": "Distal phalanx of left fourth toe"
+    },
+    {
+     "fj": "FJ3185",
+     "fma": "FMA32659",
+     "name": "Distal phalanx of left little toe"
+    }
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "id": "ankle_l",
+   "parent": "tibia_l",
+   "child": "talus_l",
+   "centre": [
+    0.076389,
+    -0.015643,
+    0.070935
+   ],
+   "coordinates": [
+    {
+     "name": "ankle_angle_l",
+     "axis": [
+      -0.771463,
+      0.347729,
+      0.532849
+     ],
+     "positive": "dorsiflexion",
+     "negative": "plantarflexion",
+     "range_deg": [
+      -50,
+      20
+     ],
+     "range_source": "Alazzawi et al. 2017, World J Orthop 8(1):21-29, doi:10.5312/wjo.v8.i1.21, Table 5: dorsiflexion 0-20, plantar flexion 0-50 degrees (clinical, non-weight-bearing)",
+     "opensim_range_deg": [
+      -40,
+      30
+     ]
+    }
+   ],
+   "method": "Talocrural axis through the malleoli tips (lowest medial tibia point, lowest fibula point), centre at their midpoint, oriented so that positive is dorsiflexion. It differs by 14.9 degrees from OpenSim's generic ankle axis turned to this foot's heading."
+  },
+  {
+   "id": "subtalar_l",
+   "parent": "talus_l",
+   "child": "calcn_l",
+   "centre": [
+    0.069358,
+    -0.057593,
+    0.022029
+   ],
+   "coordinates": [
+    {
+     "name": "subtalar_angle_l",
+     "axis": [
+      -0.120066,
+      -0.604747,
+      -0.787315
+     ],
+     "positive": "inversion",
+     "negative": "eversion",
+     "range_deg": [
+      -15,
+      35
+     ],
+     "range_source": "Alazzawi et al. 2017, World J Orthop 8(1):21-29, doi:10.5312/wjo.v8.i1.21, Table 5: inversion 0-35, eversion 0-15 degrees (\"mostly the motion of subtalar joint\")",
+     "opensim_range_deg": [
+      -20,
+      20
+     ]
+    }
+   ],
+   "method": "Direction from OpenSim (positive is inversion), turned about the vertical by this foot's heading (17.4 degrees towards lateral, heel to second metatarsal head), and placed at OpenSim's generic offset from the ankle centre, turned the same way and unscaled to this anatomy."
+  },
+  {
+   "id": "mtp_l",
+   "parent": "calcn_l",
+   "child": "toes_l",
+   "centre": [
+    0.117858,
+    -0.058804,
+    0.173664
+   ],
+   "coordinates": [],
+   "method": "Toes origin at the midpoint of the first and fifth metatarsal heads (their most anterior points). No coordinate yet: mtp_angle_l comes later."
+  }
+ ],
+ "landmarks": {
+  "medial_malleolus_tip": [
+   0.055207,
+   -0.006095,
+   0.085566
+  ],
+  "lateral_malleolus_tip": [
+   0.097571,
+   -0.025191,
+   0.056305
+  ],
+  "ankle_centre": [
+   0.076389,
+   -0.015643,
+   0.070935
+  ],
+  "subtalar_centre": [
+   0.069358,
+   -0.057593,
+   0.022029
+  ],
+  "toes_origin": [
+   0.117858,
+   -0.058804,
+   0.173664
+  ],
+  "heel": [
+   0.064381,
+   -0.046221,
+   0.024207
+  ],
+  "second_metatarsal_head": [
+   0.115532,
+   -0.059876,
+   0.187371
+  ]
+ },
+ "conventions": "Coordinate names and signs as OpenSim (https://github.com/opensim-org/opensim-models/tree/d9b05d4 (Rajagopal2016.osim, gait2392_thelen2003muscle.osim)); OpenSim to cast: (x, y, z) -> (-z, y, x). Agreement with ISB (Wu et al. 2002, doi:10.1016/S0021-9290(01)00222-6) not claimed until that paper is read.",
+ "note": "One adult reference anatomy (BodyParts3D). Information, not medical advice."
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer | Ankle</title>
+<meta name="description" content="Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ankle">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://ankle.health.sovereignweb.site/viewer/">
+<meta property="og:title" content="Viewer | Ankle">
+<meta property="og:description" content="Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.">
+<meta property="og:image" content="https://ankle.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ankle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Viewer | Ankle">
+<meta name="twitter:description" content="Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.">
+<meta name="twitter:image" content="https://ankle.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://ankle.health.sovereignweb.site/viewer/">
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
+<script type="module" src="/assets/ankle.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Ankle</a>
+  <nav class="own" aria-label="This site">
+    <a href="/viewer/">Viewer</a>
+  <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+<main id="main">
+<div class="study"><div class="words"><div class="label">Ankle · Left foot</div>
+<h1>From heel <em>to toe.</em></h1>
+<p>Follow the talus, shown in blue. Lift the foot at the ankle, then tilt the sole at the joint below it.</p>
+<label for="bend">Plantar flexion to dorsiflexion</label><output for="bend" id="bend-out">0°</output>
+<input type="range" id="bend" min="-50" max="20" value="0" disabled>
+<label for="roll">Eversion to inversion</label><output for="roll" id="roll-out">0°</output>
+<input type="range" id="roll" min="-15" max="35" value="0" disabled>
+<p class="fine">Illustrative limits from <a href="#notes">the rig’s reference table</a>. Zero is the scan pose. This is not a personal range of motion.</p><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div>
+<figure><div class="orbit"><canvas id="stage" width="500" height="500" role="img" aria-label="The left talus between the lower leg and heel, with foot bones attached"></canvas></div>
+<div class="tools"><button type="button" disabled data-angle="0">Front</button><button type="button" disabled data-angle="1.57">Side</button><button type="button" disabled data-angle="3.14">Back</button><button type="button" id="reset" disabled data-angle="1.25">Reset</button></div>
+<figcaption id="picked" aria-live="polite">Loading the ankle…</figcaption></figure></div>
+<h2 id="notes">Field notes</h2>
+<p>The shin stays still. The first slider rotates the talus and foot together. The second tilts the foot beneath the talus. This simplified model holds the toes rigid and does not calculate contact, load or pain.</p>
+<p>The <a href="/assets/models/rig.json">Ankle rig</a> cites Alazzawi and colleagues, <a href="https://doi.org/10.5312/wjo.v8.i1.21">Table 5</a>, for the slider bounds. These values come via the rig. The atlas has a different origin, so the ankle pivot is estimated from the low points of the shin bones and the second pivot uses the rig’s relative offset.</p>
+<p><a href="https://simulation.health.sovereignweb.site/runs/h1-tier-a/">Change ankle motion in a squat</a> · <a href="https://skeleton.health.sovereignweb.site/">See the whole skeleton</a> · <a href="https://sovereignwebsite.github.io/Site__Health__Platform/">Build your own</a></p>
+<p>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Simplified and regrouped for this study. <a href="/assets/models/LICENCES.json">Model credits</a>. Three.js r180, MIT. Educational use only.</p>
+<h2>Health family</h2>
+<!-- health-family-list: from /family/family.json (version 1) -->
+<ul class="plain">
+<li><a href="https://health.sovereignweb.site/">Health</a>: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.</li>
+<li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a>: A personal health data repository: your files and records, kept in your own Google Drive, with a Google sign-in.</li>
+<li><a href="https://supplements.health.sovereignweb.site/">Supplements</a>: Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.</li>
+<li><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>: A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.</li>
+<li>Simulation (coming soon): "What if" simulations on a digital body: limitations in, stress points and side effects out. Client-side only; no person's data in the repository.</li>
+<li><a href="https://elbow.health.sovereignweb.site/">Elbow</a>: Zoomed-in 3D diagrams and animations of the elbow and arm, for biomechanics. Client-side only; no person's data in the repository.</li>
+<li><a href="https://ankle.health.sovereignweb.site/">Ankle</a>: Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.</li>
+</ul>
+<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/viewer/">Viewer</a>
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Ankle">github.com/SovereignWebsite/Site__Health__Ankle</a>.</footer>
+</main>
+</body>
+</html>
