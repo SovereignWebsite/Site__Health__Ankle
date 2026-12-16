@@ -69,3 +69,35 @@ test('the order is the subtalar turn inside the ankle turn, and the other order 
   const other = rotateAbout(rotateAbout(toe, piv.ankle, axes[0], 20), piv.subtalar, axes[1], 25);
   assert.ok(dist(got, other) > 0.005, 'the reverse order lands elsewhere');
 });
+
+// Review AK-5: the page's own wiring, run with the same vendored three.js the page uses.
+import * as T from '../site/assets/vendor/three/0.180.0/three.module.min.js';
+import { buildJoints, applyPose } from '../site/assets/ankle-rig.mjs';
+
+const world = (obj) => { obj.updateWorldMatrix(true, false); return obj.getWorldPosition(new T.Vector3()).toArray(); };
+function scenePoint(key, ankleDeg, subtalarDeg) {
+  const scene = new T.Scene(), joints = buildJoints(T, scene, piv);
+  const bone = joints.attach(new T.Object3D(), bodyOf(key)); // stands in for the bone's mesh
+  const probe = new T.Object3D(); probe.position.set(...front(key)); bone.add(probe);
+  applyPose(T, joints, axes, ankleDeg, subtalarDeg);
+  return world(probe);
+}
+
+test('AK-5: the scene graph poses each bone exactly as posePoint does', () => {
+  for (const key of ['FJ3282', 'FJ3280', 'FJ3256', 'FJ3241', 'FJ3253', 'FJ3182']) {
+    for (const [a, s] of [[0, 0], [20, 0], [-40, 0], [0, 25], [0, -15], [20, 25], [-30, 30]]) {
+      const got = scenePoint(key, a, s), want = posePoint(front(key), bodyOf(key), piv, axes, a, s);
+      assert.ok(dist(got, want) < 1e-6, `${key} at ${a}, ${s}: ${dist(got, want)}`);
+    }
+  }
+});
+
+test('AK-5: the page drives applyPose with the ankle slider first and the subtalar slider second', () => {
+  const js = readFileSync(join(root, 'site/assets/ankle.mjs'), 'utf8');
+  const page = readFileSync(join(root, 'site/index.html'), 'utf8');
+  assert.match(js, /const inputs=\[\$\('bend'\),\$\('roll'\)\]/);
+  assert.match(js, /applyPose\(T,joints,axes,inputs\[0\]\.valueAsNumber,inputs\[1\]\.valueAsNumber\)/);
+  assert.match(js, /joints\.attach\(mesh,bone\.body\)/);
+  assert.match(page, /<label for="bend">Plantar flexion to dorsiflexion<\/label>/);
+  assert.match(page, /<label for="roll">Eversion to inversion<\/label>/);
+});
