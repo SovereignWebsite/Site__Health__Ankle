@@ -1,0 +1,11 @@
+{
+  "models": "../assets/models/LICENCES.json",
+  "modification": "Rigid joint animation",
+  "sources": [
+    {
+      "url": "https://soundcloud.com/agent-riskmandate-ai/off-the-back-wall-padel-lesson",
+      "asset": "Local playback only. Audio excluded.",
+      "reference_seconds": 136.4
+    }
+  ]
+}
