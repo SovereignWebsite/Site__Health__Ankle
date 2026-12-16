@@ -57,7 +57,9 @@ test('every page has one strict CSP and no inline style, script or handler', () 
     const h = read(p);
     const csp = [...h.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/g)].map((m) => m[1]);
     assert.equal((h.match(/http-equiv="Content-Security-Policy"/g) || []).length, 1, p);
-    assert.deepEqual(csp, [CSP], p); // the whole value, so a weakened directive anywhere fails (gen 8 SH-1, via Shoulder)
+    // The padel study alone adds media-src blob: for a locally chosen audio file (cg-1 PR #3); nothing else differs.
+    const want = p === join('site', 'padel', 'index.html') ? CSP.replace("default-src 'none'; ", "default-src 'none'; media-src blob:; ") : CSP;
+    assert.deepEqual(csp, [want], p); // the whole value, so a weakened directive anywhere fails (gen 8 SH-1, via Shoulder)
     assert.ok(!/<style[\s>]/.test(h) && !/\sstyle="/.test(h) && !/\son[a-z]+="/.test(h), p);
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
   }

@@ -1,0 +1,24 @@
+/* The padel study (cg-1 PR #3), scoped to main.padel so the site's frame, theme and family bar are untouched. */
+.padel .stage { position: relative }
+.padel canvas#stage {
+  display: block; width: 100%; height: 52vh; touch-action: none; cursor: grab;
+  background: radial-gradient(ellipse at center, #234259, #0d2334); border-radius: 16px;
+}
+.padel .note { position: absolute; top: 14px; left: 16px; pointer-events: none; color: #eaf5f5; text-shadow: 0 1px 5px #000 }
+.padel .note strong { color: #70ebdc; letter-spacing: .08em; text-transform: uppercase; font-size: 13px }
+.padel .note h2 { margin: .3em 0; line-height: 1.1 }
+.padel .bar { display: flex; gap: 12px; align-items: center; margin: 14px 0 }
+.padel #time { flex: 1; min-width: 35px; accent-color: var(--action, #1d6b55) }
+.padel button, .padel select {
+  background: var(--sheet, #eef3f0); color: var(--text, #10261f); border: 1px solid var(--edge, #c9d6d0);
+  border-radius: 8px; padding: 10px; font: inherit; margin-top: 4px; cursor: pointer;
+}
+.padel #play { background: var(--action, #1d6b55); color: var(--on, #fff); min-width: 72px }
+.padel output { font-variant-numeric: tabular-nums; white-space: pre-line }
+.padel input { max-width: 100% }
+@media (max-width: 620px) {
+  .padel canvas#stage { height: 38vh }
+  .padel .note h2 { font-size: 16px }
+  .padel .note strong { font-size: 11px }
+  .padel .bar { gap: 5px }
+}
