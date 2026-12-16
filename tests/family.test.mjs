@@ -16,8 +16,8 @@ const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
 const all = pages('site');
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 
-test('the family files are byte for byte Site__Health 7c73a03', () => {
-  assert.equal(sha('site/family/family.json'), '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4');
+test('the family files are byte for byte Site__Health 924e835', () => {
+  assert.equal(sha('site/family/family.json'), '85464596b2071920eb3ea8962386caaa471eb24322b1c1dd8c5cb764e01871a7');
   assert.equal(sha('site/family/health-family.mjs'), '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea');
   assert.equal(sha('site/family/health-family.css'), '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6');
   assert.equal(sha('site/family/fonts/DMSans_400Regular.woff'), '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427');
@@ -95,4 +95,22 @@ test('the site focus ring is scoped to the header, the page and the credit menu,
   const sels = [...css.matchAll(/([^{}]*)\{[^{}]*outline[^{}]*\}/g)].map((m) => m[1]).filter((x) => x.includes(':focus-visible'));
   assert.ok(sels.length >= 1);
   for (const sel of sels) for (const one of sel.split(/,(?![^(]*\))/)) assert.match(one.trim(), /:is\(header\.guide-head,main,\.family-credit\) :focus-visible$/, one);
+});
+
+test("the site's own menu is its entry in family.json, and every page's header carries it", () => {
+  // cg-1 PR #4 (two navigation levels) with the hub's #4 (Site__Health 924e835): one menu, kept in step.
+  const fam = JSON.parse(read('site/family/family.json'));
+  const mine = fam.sites.find((s) => s.id === 'ankle');
+  const local = JSON.parse(read('tools/local-menu.json'));
+  assert.deepEqual(local, mine.menu);
+  for (const p of all) {
+    const h = read(p);
+    const head = h.slice(h.indexOf('<header'), h.indexOf('</header>'));
+    const nav = head.match(/<nav class="own local-links" aria-label="This site">([\s\S]*?)<\/nav>/);
+    assert.ok(nav, p);
+    const links = [...nav[1].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[2], m[1]]);
+    assert.deepEqual(links, local.links, p);
+    assert.ok(head.includes(`<a class="clinic" href="${local.clinic[1]}">${local.clinic[0]} <span aria-hidden="true">↗</span></a>`), p);
+    assert.ok(h.includes('<link rel="stylesheet" href="/assets/local-nav.css">'), p);
+  }
 });

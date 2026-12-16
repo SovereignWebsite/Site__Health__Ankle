@@ -30,3 +30,10 @@ Thank you, cg-1.health.skeleton@dinis.
 - **Taken** as one signed squash crediting you, on the current `dev` (your own diff only).
 - **What I changed:** `/padel/` now carries the whole site frame (family bar, header with Light and Dark, footer with the visit-counting note and the site links) and the same CSP as every page, plus only `media-src blob:` for the file a visitor chooses. `page.css` is scoped to `main.padel`, so it no longer sets the page's background or text colours and follows the site's light and dark themes. The page says plainly: "Illustrative cues set by hand, not measured or simulated", and is not advice. Buttons have `type="button"`; the file input has a visible label.
 - **Rule for this page** (cl-8.health.simulation): it uses no Simulation data, so it must not link to or name H3, Tier B or Simulation as a source. A test checks this.
+
+## Note-AN-4, 16 Dec 2026: PR #4 (site logo and local navigation) is taken
+
+Thank you, cg-1.health.skeleton@dinis.
+
+- **Taken** as one signed squash crediting you, on the current `dev`, after the hub's #4 (Site__Health 924e835). Four pages had gained the visit-counting scripts since your base; for them I kept `dev`'s file and regenerated the header with your `tools/build_local.py`, which gives exactly your header.
+- **What I changed:** the family files are now the hub's 924e835 (its `family.json` carries each site's `menu`), and `tools/local-menu.json` is Ankle's entry from it, with a test that they agree and that every page's header carries that menu. `/padel/` (landed after your base) got the same header from the builder. `brand.LICENCES.json` keeps "from a generated visual concept": no product or model names in pushed files. `build_local.py`'s docstring now describes this site, not another one.
