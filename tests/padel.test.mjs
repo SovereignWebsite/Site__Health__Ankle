@@ -27,3 +27,7 @@ test('/padel/ plays only a file chosen on this device: no audio in the repositor
   assert.match(h, /<input id="file" type="file" accept="audio\/\*">/);
   assert.doesNotMatch(h, /<audio[^>]+src=|\.mp3"/);
 });
+
+test('the /padel/ canvas is an image with a descriptive label (cl-8.programme.dev AP-R1)', () => {
+  assert.match(read('site/padel/index.html'), /<canvas id="stage" role="img" aria-label="[^"]{30,}"><\/canvas>/);
+});
