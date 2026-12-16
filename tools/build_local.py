@@ -1,6 +1,8 @@
-"""Rebuild static local navigation. tools/local-menu.json is the site's menu from
-Site__Health overlay/files/family/family.json. Keep the pinned bar independent.
-Run before regenerating product and ingredient pages from the privacy shell.
+"""Write this site's own navigation into the header of every page that has the family bar.
+
+tools/local-menu.json is Ankle's entry ("menu") in site/family/family.json, copied from
+Site__Health's family.json; tests/family.test.mjs checks that the two agree. The family bar
+itself is drawn by /family/ and is not touched here. Run after changing the menu or adding a page.
 """
 from pathlib import Path
 from html import escape
